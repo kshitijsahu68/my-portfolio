@@ -21,7 +21,14 @@ Or specify a custom port:
 
 ## Deployment
 
-This project is zero-dependency Java 8 and includes `Dockerfile`, `Procfile`, and `start.sh` for deployment on **Render**, **Railway**, **Fly.io**, or any Docker host.
+### Option 1: Static Deployment on Vercel (Recommended for Public Portfolio)
+The `public/` folder is self-contained for static hosting via [vercel.json](vercel.json):
+- `public/data/portfolio.json` holds the full exported portfolio + experience JSON.
+- `public/uploads/` holds the resume PDF, project PDFs, and cover/gallery images.
+- Whenever the local Java app runs or saves changes, `PortfolioStore` automatically re-syncs `public/data/portfolio.json` and `public/uploads/`.
+
+### Option 2: Full-Stack Deployment (Docker / Render / Railway / Fly.io)
+This project is zero-dependency Java 8 and includes `Dockerfile`, `Procfile`, and `start.sh` for running both the public site and `/admin` dashboard:
 
 ### Environment Variables
 

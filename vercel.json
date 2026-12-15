@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/uploads/images/(.*)",
+      "destination": "/uploads/images/$1"
+    },
+    {
+      "source": "/api/uploads/pdfs/(.*)",
+      "destination": "/uploads/pdfs/$1"
+    },
+    {
+      "source": "/api/resume",
+      "destination": "/uploads/resume.pdf"
+    },
+    {
+      "source": "/project/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
