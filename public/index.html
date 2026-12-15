@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elena Vance — Senior Product & UI/UX Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/portfolio.css">
+  <script>try{var t=localStorage.getItem('portfolio_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="has-grain">
+  <canvas id="bg-grid-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-mark" id="brand-home-link">
+        <span id="nav-brand-name">Elena Vance</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a href="/#work" class="nav-link" data-section="work">Work</a>
+          <a href="/#about" class="nav-link" data-section="about">About</a>
+          <a href="/#recommendations" class="nav-link" data-section="recommendations">Recommendations</a>
+          <a href="/#contact" class="nav-link" data-section="contact">Contact</a>
+          <button type="button" class="btn-resume-nav" id="nav-resume-btn">
+            <span>Resume</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </nav>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light and dark theme" aria-pressed="false">
+          <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <!-- In-page Resume PDF Preview Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="resume-modal">
+      <div class="resume-modal-header">
+        <div>
+          <h2 class="resume-modal-title" id="resume-modal-title">Curriculum Vitae</h2>
+          <div class="resume-modal-meta" id="resume-modal-meta">Loading PDF details...</div>
+        </div>
+        <div class="resume-modal-actions">
+          <a href="/api/resume?disposition=inline" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+            Open Tab ↗
+          </a>
+          <a href="/api/resume?download=1" download id="resume-download-btn" class="btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">
+            Download PDF ↓
+          </a>
+          <button type="button" class="modal-close-btn" id="resume-close-btn" aria-label="Close resume preview">×</button>
+        </div>
+      </div>
+      <div class="resume-frame-wrap" id="resume-frame-wrap"></div>
+    </div>
+  </div>
+
+  <div class="lightbox-backdrop" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Full screen image preview">
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+      <button type="button" class="lightbox-close-btn" id="lightbox-close-btn">Close Preview ×</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav-btn" id="lightbox-prev-btn" aria-label="Previous image">‹</button>
+      <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      </div>
+      <button type="button" class="lightbox-nav-btn" id="lightbox-next-btn" aria-label="Next image">›</button>
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/bg-motion.js"></script>
+  <script src="/js/markdown.js"></script>
+  <script src="/js/portfolio.js"></script>
+</body>
+</html>
