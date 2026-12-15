@@ -5,6 +5,7 @@
   const resumeModal = document.getElementById('resume-modal');
   const resumeFrameWrap = document.getElementById('resume-frame-wrap');
   const resumeMeta = document.getElementById('resume-modal-meta');
+  const resumeOpenTabBtn = document.getElementById('resume-open-tab-btn');
   const resumeDownloadBtn = document.getElementById('resume-download-btn');
   const resumeCloseBtn = document.getElementById('resume-close-btn');
   const navResumeBtn = document.getElementById('nav-resume-btn');
@@ -48,6 +49,7 @@
   }
 
   let portfolioData = null;
+  let isStaticMode = false;
   let toastTimer = null;
   let activeLightboxItems = [];
   let activeLightboxIdx = 0;
@@ -77,14 +79,39 @@
 
   function safeUrl(url) {
     const u = String(url || '').trim();
-    if (/^(https?:\/\/|mailto:|\/)/i.test(u)) return u;
+    if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(u)) {
+      if (isStaticMode) {
+        if (u.startsWith('/api/uploads/')) {
+          return u.replace(/^\/api\/uploads\//, '/uploads/');
+        }
+        if (u.startsWith('/api/resume')) {
+          return '/uploads/resume.pdf';
+        }
+      }
+      return u;
+    }
     return '#';
   }
 
   async function fetchPortfolio() {
-    const res = await fetch('/api/portfolio', { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to load portfolio');
-    portfolioData = await res.json();
+    let data = null;
+    try {
+      const res = await fetch('/api/portfolio', { cache: 'no-store' });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        data = await res.json();
+        isStaticMode = false;
+      }
+    } catch {}
+
+    if (!data) {
+      const staticRes = await fetch('/data/portfolio.json', { cache: 'no-store' });
+      if (!staticRes.ok) throw new Error('Failed to load portfolio');
+      data = await staticRes.json();
+      isStaticMode = true;
+    }
+
+    portfolioData = data;
     if (portfolioData.profile && portfolioData.profile.name) {
       navBrandName.textContent = portfolioData.profile.name;
       document.title = `${portfolioData.profile.name} — ${portfolioData.profile.role || 'Senior UI/UX Designer'}`;
@@ -342,7 +369,7 @@
 
           <div class="footer-bar">
             <span>© ${new Date().getFullYear()} ${escapeHtml(p.name || 'Elena Vance')}. Crafted with intention.</span>
-            <a href="/admin" class="footer-admin-link">Studio Login →</a>
+            ${isStaticMode ? '' : '<a href="/admin" class="footer-admin-link">Studio Login →</a>'}
           </div>
         </div>
       </footer>
@@ -476,6 +503,11 @@
       contentHtml = galleryHtml + proseHtml;
     }
 
+    const pdfUrl = pdfDoc ? safeUrl(pdfDoc.url) : '';
+    const pdfInlineUrl = pdfUrl ? (isStaticMode ? `${pdfUrl}#view=FitH` : `${pdfUrl}?disposition=inline#view=FitH`) : '';
+    const pdfOpenUrl = pdfUrl ? (isStaticMode ? pdfUrl : `${pdfUrl}?disposition=inline`) : '';
+    const pdfDownloadUrl = pdfUrl ? (isStaticMode ? pdfUrl : `${pdfUrl}?download=1`) : '';
+
     const pdfHtml = pdfDoc
       ? `
         <section class="case-pdf-section reveal">
@@ -485,11 +517,11 @@
               <div class="resume-modal-meta">${formatBytes(pdfDoc.sizeBytes)} · Embedded PDF Case Study</div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="${escapeHtml(safeUrl(pdfDoc.url))}?disposition=inline" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 16px; font-size:0.85rem;">Open Tab ↗</a>
-              <a href="${escapeHtml(safeUrl(pdfDoc.url))}?download=1" download="${escapeHtml(pdfDoc.filename || 'Project.pdf')}" class="btn-primary" style="padding:8px 18px; font-size:0.85rem;">Download PDF ↓</a>
+              <a href="${escapeHtml(pdfOpenUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 16px; font-size:0.85rem;">Open Tab ↗</a>
+              <a href="${escapeHtml(pdfDownloadUrl)}" download="${escapeHtml(pdfDoc.filename || 'Project.pdf')}" class="btn-primary" style="padding:8px 18px; font-size:0.85rem;">Download PDF ↓</a>
             </div>
           </div>
-          <iframe class="case-pdf-frame" src="${escapeHtml(safeUrl(pdfDoc.url))}?disposition=inline#view=FitH" title="${escapeHtml(proj.title)} PDF"></iframe>
+          <iframe class="case-pdf-frame" src="${escapeHtml(pdfInlineUrl)}" title="${escapeHtml(proj.title)} PDF"></iframe>
         </section>
       `
       : '';
@@ -597,15 +629,19 @@
     const resume = (portfolioData && portfolioData.resume) || {};
     const stamp = resume.updatedAt ? new Date(resume.updatedAt).toLocaleDateString() : 'Current';
     const ver = encodeURIComponent(resume.updatedAt || Date.now());
+    const inlineSrc = isStaticMode ? `/uploads/resume.pdf?v=${ver}#view=FitH` : `/api/resume?disposition=inline&v=${ver}#view=FitH`;
+    const openHref = isStaticMode ? `/uploads/resume.pdf?v=${ver}` : `/api/resume?disposition=inline&v=${ver}`;
+    const dlHref = isStaticMode ? `/uploads/resume.pdf?v=${ver}` : `/api/resume?download=1&v=${ver}`;
     resumeMeta.textContent = `${resume.filename || 'Resume.pdf'} · ${formatBytes(resume.sizeBytes)} · Updated ${stamp}`;
     resumeFrameWrap.innerHTML = '';
     const frame = document.createElement('iframe');
     frame.id = 'resume-iframe';
     frame.className = 'resume-iframe';
     frame.title = 'Resume PDF Preview';
-    frame.src = `/api/resume?disposition=inline&v=${ver}#view=FitH`;
+    frame.src = inlineSrc;
     resumeFrameWrap.appendChild(frame);
-    resumeDownloadBtn.href = `/api/resume?download=1&v=${ver}`;
+    if (resumeOpenTabBtn) resumeOpenTabBtn.href = openHref;
+    resumeDownloadBtn.href = dlHref;
     resumeDownloadBtn.setAttribute('download', resume.filename || 'Resume.pdf');
     resumeModal.classList.add('open');
     document.body.style.overflow = 'hidden';
