@@ -14,6 +14,7 @@ public final class PortfolioStore {
     private static final Pattern NON_SLUG = Pattern.compile("[^a-z0-9]+");
 
     private final Path dataDir;
+    private final Path publicDir;
     private final Path portfolioFile;
     private final Path experienceFile;
     private final Path resumeFile;
@@ -24,7 +25,12 @@ public final class PortfolioStore {
     private List<Object> experienceEntries;
 
     public PortfolioStore(Path dataDir) throws IOException {
+        this(dataDir, null);
+    }
+
+    public PortfolioStore(Path dataDir, Path publicDir) throws IOException {
         this.dataDir = dataDir;
+        this.publicDir = publicDir;
         this.portfolioFile = dataDir.resolve("portfolio.json");
         this.experienceFile = dataDir.resolve("experience.json");
         this.resumeFile = dataDir.resolve("uploads").resolve("resume.pdf");
@@ -33,6 +39,7 @@ public final class PortfolioStore {
         Files.createDirectories(imagesDir);
         Files.createDirectories(pdfsDir);
         loadOrSeed();
+        syncStaticExport();
     }
 
     private synchronized void loadOrSeed() throws IOException {
@@ -86,6 +93,7 @@ public final class PortfolioStore {
         Path tmp = experienceFile.resolveSibling(experienceFile.getFileName() + ".tmp");
         Files.write(tmp, Json.stringify(doc).getBytes(StandardCharsets.UTF_8));
         Files.move(tmp, experienceFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        syncStaticExport();
     }
 
     private void sortExperienceEntries() {
@@ -112,6 +120,48 @@ public final class PortfolioStore {
         Path tmp = portfolioFile.resolveSibling(portfolioFile.getFileName() + ".tmp");
         Files.write(tmp, Json.stringify(state).getBytes(StandardCharsets.UTF_8));
         Files.move(tmp, portfolioFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        syncStaticExport();
+    }
+
+    /**
+     * Mirrors portfolio JSON and uploaded assets into public/ so static hosts (e.g. Vercel) work without a backend.
+     */
+    public synchronized void syncStaticExport() throws IOException {
+        if (publicDir == null || state == null) return;
+        Path staticDataFile = publicDir.resolve("data").resolve("portfolio.json");
+        Files.createDirectories(staticDataFile.getParent());
+
+        Map<String, Object> snap = new LinkedHashMap<>(state);
+        if (experienceEntries != null) {
+            snap.put("experience", getExperience());
+        }
+        String jsonText = Json.stringify(snap).replace("\"/api/uploads/", "\"/uploads/");
+        Path tmp = staticDataFile.resolveSibling("portfolio.json.tmp");
+        Files.write(tmp, jsonText.getBytes(StandardCharsets.UTF_8));
+        Files.move(tmp, staticDataFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+
+        Path staticUploads = publicDir.resolve("uploads");
+        Path staticImages = staticUploads.resolve("images");
+        Path staticPdfs = staticUploads.resolve("pdfs");
+        Files.createDirectories(staticImages);
+        Files.createDirectories(staticPdfs);
+
+        if (Files.exists(resumeFile)) {
+            Files.copy(resumeFile, staticUploads.resolve("resume.pdf"), StandardCopyOption.REPLACE_EXISTING);
+        }
+        copyDirFiles(imagesDir, staticImages);
+        copyDirFiles(pdfsDir, staticPdfs);
+    }
+
+    private static void copyDirFiles(Path srcDir, Path destDir) throws IOException {
+        if (!Files.exists(srcDir)) return;
+        try (java.util.stream.Stream<Path> stream = Files.list(srcDir)) {
+            for (Path p : (Iterable<Path>) stream::iterator) {
+                if (Files.isRegularFile(p)) {
+                    Files.copy(p, destDir.resolve(p.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
     }
 
     public synchronized Map<String, Object> getSnapshot() {
@@ -427,6 +477,7 @@ public final class PortfolioStore {
         String unique = base + "-" + UUID.randomUUID().toString().substring(0, 6) + ext;
         Path dest = imagesDir.resolve(unique);
         Files.write(dest, bytes);
+        syncStaticExport();
         return "/api/uploads/images/" + unique;
     }
 
@@ -457,6 +508,7 @@ public final class PortfolioStore {
         String unique = base + "-" + UUID.randomUUID().toString().substring(0, 6) + ".pdf";
         Path dest = pdfsDir.resolve(unique);
         Files.write(dest, pdfBytes);
+        syncStaticExport();
 
         Map<String, Object> meta = new LinkedHashMap<>();
         meta.put("url", "/api/uploads/pdfs/" + unique);

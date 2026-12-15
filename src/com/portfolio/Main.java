@@ -33,7 +33,7 @@ public final class Main {
                 : rootDir.resolve("data");
         Path publicDir = rootDir.resolve("public");
 
-        PortfolioStore store = new PortfolioStore(dataDir);
+        PortfolioStore store = new PortfolioStore(dataDir, publicDir);
         Auth auth = new Auth(dataDir.resolve("auth.json"));
 
         HttpServer server = HttpServer.create(new InetSocketAddress(host, port), 0);
