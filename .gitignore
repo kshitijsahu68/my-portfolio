@@ -1,0 +1,22 @@
+# Compiled Java classes
+out/
+*.class
+
+# Secrets & local admin credentials (never commit password hashes or session secrets)
+data/auth.json
+
+# Temporary atomic write & log files
+*.tmp
+*.log
+
+# Environment files
+.env
+.env.*
+
+# IDE & OS metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

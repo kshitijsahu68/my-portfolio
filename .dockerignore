@@ -1,0 +1,7 @@
+.git
+out
+data/auth.json
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
