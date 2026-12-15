@@ -1,0 +1,213 @@
+{
+  "profile": {
+    "name": "Kshitij Sahu",
+    "role": "Senior Product & UI/UX Designer",
+    "yearsExperience": "7+ Years",
+    "availability": "Available",
+    "heroStatement": "Designing quiet, high-craft digital products where clarity feels effortless.",
+    "about": "I'm Elena Vance, a senior UI/UX designer with over seven years of experience shaping fintech, healthcare, and creative software from early concept to scaled design systems.\n\nMy practice sits at the intersection of editorial typography, systems thinking, and tactile motion. Rather than decorating interfaces, I strip away cognitive noise so complex workflows feel calm, legible, and unmistakably human.\n\nPreviously at Kinetik Treasury and Veridian Health, I've partnered closely with founders, product leaders, and front-end engineers to ship experiences used by more than four million people.",
+    "location": "Bangalore",
+    "email": "kshitijsahu16@gmail.com",
+    "socialLinks": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/elenavance"
+      },
+      {
+        "label": "Dribbble",
+        "url": "https://dribbble.com/elenavance"
+      },
+      {
+        "label": "X / Twitter",
+        "url": "https://x.com/elenavance"
+      }
+    ],
+    "phone": "+1 (415) 555-0148"
+  },
+  "projects": [
+    {
+      "id": "proj-veridian",
+      "slug": "veridian-clinical-triage",
+      "title": "Veridian Clinical Triage",
+      "role": "Senior UI/UX Designer",
+      "year": "2024",
+      "description": "A distraction-free bedside & desktop workspace helping emergency clinicians review vitals and orders in seconds.",
+      "coverImage": "/api/uploads/images/japan-background-digital-art-05bc47.jpg",
+      "galleryImages": [
+        {
+          "url": "/api/uploads/images/miyamoto-musashi-3840x2160-15204-f969c1.jpg",
+          "caption": ""
+        },
+        {
+          "url": "/api/uploads/images/zenitsu-agatsuma-5120x2880-26517-0595fc.png",
+          "caption": ""
+        },
+        {
+          "url": "/api/uploads/images/japan-background-digital-art-17aedd.jpg",
+          "caption": ""
+        }
+      ],
+      "caseStudyPdf": null,
+      "caseStudy": "## The Challenge\nEmergency department clinicians navigate high-stress environments where every extra click or ambiguous badge carries real clinical risk. Our legacy EHR view buried abnormal lab trends beneath seven tabs.\n\n## Designing for High-Stakes Legibility\nShadowing 14 physicians across night shifts revealed that color alone fails under glare and fatigue. I led a ground-up information hierarchy overhaul:\n- **Spatial Priority Bands**: Anchored critical vitals and allergies in a persistent top horizon.\n- **Keyboard-First Command Palette**: Enabled order entry without lifting hands off the keyboard.\n- **Accessible Contrast Tokens**: Verified WCAG AAA legibility across dark-room and bright-ward modes.\n\n## Outcome\n- **31% reduction** in charting and order-entry errors across 18 pilot hospitals\n- **19 seconds saved** per patient handoff summary",
+      "tags": [
+        "Healthcare UX",
+        "iPadOS & Web",
+        "Accessibility",
+        "User Research"
+      ],
+      "links": [
+        {
+          "label": "Case Deck Summary",
+          "url": "https://read.cv/elenavance"
+        }
+      ]
+    },
+    {
+      "id": "proj-kinetik",
+      "slug": "kinetik-treasury-os",
+      "title": "Kinetik Treasury OS",
+      "role": "Lead Product Designer",
+      "year": "2025",
+      "description": "Reimagining multi-currency cash management and automated FX approvals for modern finance teams.",
+      "coverImage": "/api/uploads/images/digital-art-with-person-looking-city-landscape-2c7658.jpg",
+      "galleryImages": [
+        {
+          "url": "/api/uploads/images/japan-background-digital-art-ccacd8.jpg",
+          "caption": ""
+        },
+        {
+          "url": "/api/uploads/images/zenitsu-agatsuma-5120x2880-26517-17d795.png",
+          "caption": ""
+        }
+      ],
+      "caseStudyPdf": {
+        "url": "/api/uploads/pdfs/Kshitij_Resume__26-355b39.pdf",
+        "filename": "Kshitij_Resume__26.pdf",
+        "sizeBytes": 87164
+      },
+      "caseStudy": "## Context & Tension\nGlobal finance teams were juggling five disconnected banking portals and brittle spreadsheets to move liquidity across currencies. Existing enterprise treasury tools felt intimidating, forcing controllers into dense tables with zero confidence before executing six-figure transfers.\n\n## Research Insights\nAcross 24 contextual inquiry sessions with CFOs and treasury analysts, three recurring pain points emerged:\n- **Approval anxiety**: Signers lacked a clear before-and-after balance preview on the approval screen.\n- **Fragmented FX visibility**: Spread fees and settlement windows were buried behind modal chains.\n- **Alert fatigue**: Critical compliance holds looked identical to routine notifications.\n\n## Design Architecture\nWe introduced a calm, editorial ledger canvas paired with a **Dual-State Transfer Drawer** that renders live post-settlement runway and FX lock timers in real time.\n\n> \"For the first time, approving a cross-border sweep feels as transparent as sending an invoice.\"\n\n## Measurable Impact\n- **42% faster** new-entity onboarding from 11 days to under 6 days\n- **3.4x increase** in self-serve FX hedging adoption within 90 days\n- **Zero** misrouted dual-approval transfers post-launch\n\n## Context & Tension\nGlobal finance teams were juggling five disconnected banking portals and brittle spreadsheets to move liquidity across currencies. Existing enterprise treasury tools felt intimidating, forcing controllers into dense tables with zero confidence before executing six-figure transfers.\n\n## Research Insights\nAcross 24 contextual inquiry sessions with CFOs and treasury analysts, three recurring pain points emerged:\n- **Approval anxiety**: Signers lacked a clear before-and-after balance preview on the approval screen.\n- **Fragmented FX visibility**: Spread fees and settlement windows were buried behind modal chains.\n- **Alert fatigue**: Critical compliance holds looked identical to routine notifications.\n\n## Design Architecture\nWe introduced a calm, editorial ledger canvas paired with a **Dual-State Transfer Drawer** that renders live post-settlement runway and FX lock timers in real time.\n\n> \"For the first time, approving a cross-border sweep feels as transparent as sending an invoice.\"\n\n## Measurable Impact\n- **42% faster** new-entity onboarding from 11 days to under 6 days\n- **3.4x increase** in self-serve FX hedging adoption within 90 days\n- **Zero** misrouted dual-approval transfers post-launch",
+      "blocks": [
+        {
+          "id": "blk-text-0",
+          "type": "text",
+          "content": "## Context & Tension\nGlobal finance teams were juggling five disconnected banking portals and brittle spreadsheets to move liquidity across currencies. Existing enterprise treasury tools felt intimidating, forcing controllers into dense tables with zero confidence before executing six-figure transfers.\n\n## Research Insights\nAcross 24 contextual inquiry sessions with CFOs and treasury analysts, three recurring pain points emerged:\n- **Approval anxiety**: Signers lacked a clear before-and-after balance preview on the approval screen.\n- **Fragmented FX visibility**: Spread fees and settlement windows were buried behind modal chains.\n- **Alert fatigue**: Critical compliance holds looked identical to routine notifications.\n\n## Design Architecture\nWe introduced a calm, editorial ledger canvas paired with a **Dual-State Transfer Drawer** that renders live post-settlement runway and FX lock timers in real time.\n\n> \"For the first time, approving a cross-border sweep feels as transparent as sending an invoice.\"\n\n## Measurable Impact\n- **42% faster** new-entity onboarding from 11 days to under 6 days\n- **3.4x increase** in self-serve FX hedging adoption within 90 days\n- **Zero** misrouted dual-approval transfers post-launch"
+        },
+        {
+          "id": "blk-1797352114631",
+          "type": "image",
+          "url": "/api/uploads/images/japan-background-digital-art-ccacd8.jpg",
+          "caption": ""
+        },
+        {
+          "id": "blk-1797352143042",
+          "type": "text",
+          "content": "## Context & Tension\nGlobal finance teams were juggling five disconnected banking portals and brittle spreadsheets to move liquidity across currencies. Existing enterprise treasury tools felt intimidating, forcing controllers into dense tables with zero confidence before executing six-figure transfers.\n\n## Research Insights\nAcross 24 contextual inquiry sessions with CFOs and treasury analysts, three recurring pain points emerged:\n- **Approval anxiety**: Signers lacked a clear before-and-after balance preview on the approval screen.\n- **Fragmented FX visibility**: Spread fees and settlement windows were buried behind modal chains.\n- **Alert fatigue**: Critical compliance holds looked identical to routine notifications.\n\n## Design Architecture\nWe introduced a calm, editorial ledger canvas paired with a **Dual-State Transfer Drawer** that renders live post-settlement runway and FX lock timers in real time.\n\n> \"For the first time, approving a cross-border sweep feels as transparent as sending an invoice.\"\n\n## Measurable Impact\n- **42% faster** new-entity onboarding from 11 days to under 6 days\n- **3.4x increase** in self-serve FX hedging adoption within 90 days\n- **Zero** misrouted dual-approval transfers post-launch"
+        },
+        {
+          "id": "blk-1797352158115",
+          "type": "image",
+          "url": "/api/uploads/images/zenitsu-agatsuma-5120x2880-26517-17d795.png",
+          "caption": ""
+        }
+      ],
+      "tags": [
+        "Fintech",
+        "Design System",
+        "0-to-1 Product",
+        "Web App"
+      ],
+      "links": [
+        {
+          "label": "Interactive Prototype",
+          "url": "https://www.figma.com/community"
+        },
+        {
+          "label": "Live Product",
+          "url": "https://kinetik.example.com"
+        }
+      ]
+    },
+    {
+      "id": "proj-atelier",
+      "slug": "atelier-spatial-canvas",
+      "title": "Atelier Spatial Canvas",
+      "role": "Product & Interaction Designer",
+      "year": "2023",
+      "description": "Fluid multiplayer canvas tools, adaptive inspectors, and tactile motion choreography for 3D storytellers.",
+      "coverImage": "/api/uploads/images/cover-spatial.svg",
+      "tags": [
+        "Creative Tools",
+        "Motion Design",
+        "Multiplayer",
+        "Prototyping"
+      ],
+      "links": [
+        {
+          "label": "Motion Spec Library",
+          "url": "https://dribbble.com/elenavance"
+        }
+      ],
+      "caseStudy": "## Crafting Tactile Precision\nSpatial tools often overwhelm creators with floating panels that obscure the artwork itself. Atelier needed a workspace that stayed nearly invisible until a creator reached for a transform.\n\n## Key Interaction Moves\n- **Contextual Radial Scrubber**: Replaced 14 static sliders with a single gesture-aware scrubber near the cursor.\n- **Spring-Damped Snapping**: Tuned spring physics curves in collaboration with WebGL engineers so alignment guides feel magnetic without jitter.\n- **Presence Without Noise**: Soft cursor trails and quiet focus rings indicate collaborator intent without blocking geometry.\n\n## Results\n- Featured in Apple Design Spotlight & adopted by **180,000+ studios** in year one\n- **+28% daily session depth** among multi-user teams"
+    },
+    {
+      "id": "proj-solstice",
+      "slug": "solstice-design-system",
+      "title": "Solstice Design System",
+      "role": "Design Systems Lead",
+      "year": "2022",
+      "description": "Unifying six product surfaces under one expressive token architecture, typography scale, and accessible component library.",
+      "coverImage": "/api/uploads/images/anime-moon-landscape-8db229.jpg",
+      "galleryImages": [],
+      "caseStudyPdf": null,
+      "caseStudy": "## Why Unify?\nAfter three acquisitions, six engineering squads were maintaining incompatible button variants, spacing scales, and modal behaviors.\n\n## Architecture & Governance\n- Built a **3-tier semantic token pipeline** (Primitive -> Semantic -> Component) synced directly from Figma to CSS variables.\n- Authored living usage guidelines focused on *when* to break rules gracefully rather than rigid policing.\n- Paired every component with motion timing presets and keyboard navigation specs.\n\n## Impact\n- **54% faster** UI implementation velocity reported in quarterly engineering surveys\n- **96% adoption** across all customer-facing web products within two quarters",
+      "tags": [
+        "Design Systems",
+        "Tokens",
+        "Figma",
+        "Documentation"
+      ],
+      "links": [
+        {
+          "label": "Token Architecture",
+          "url": "https://www.figma.com/community"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "name": "Marcus Chen",
+      "role": "VP of Product",
+      "company": "Kinetik Treasury",
+      "comment": "Elena has a rare gift for taking deeply tangled financial workflows and distilling them into interfaces that feel calm and inevitable. Her prototypes consistently aligned engineering and executive stakeholders in a single afternoon."
+    },
+    {
+      "id": "rec-2",
+      "name": "Dr. Priya Nair",
+      "role": "Director of Clinical Informatics",
+      "company": "Veridian Health",
+      "comment": "Working alongside Elena during hospital shadowing changed how our entire product org thinks about empathy. She listens without ego, challenges assumptions with data, and sweats every micro-interaction."
+    },
+    {
+      "id": "rec-3",
+      "name": "Liam O'Connor",
+      "role": "Staff Frontend Engineer",
+      "company": "Atelier Spatial Tools",
+      "comment": "As an engineer, Elena is a dream collaborator. She understands layout constraints, spring curves, and accessibility semantics at a systems level—her specs never leave edge cases to guesswork."
+    },
+    {
+      "id": "rec-4",
+      "name": "Sora Takahashi",
+      "role": "Principal Design Mentor",
+      "company": "Form & Function Studio",
+      "comment": "I've mentored Elena for six years and watched her grow into one of the sharpest typographic and product thinkers in the industry. She balances restraint with unmistakable creative warmth."
+    }
+  ],
+  "resume": {
+    "filename": "Elena_Vance_Senior_UX_Resume.pdf",
+    "sizeBytes": 3115,
+    "updatedAt": "2026-12-14T21:20:41.561Z"
+  },
+  "updatedAt": "2026-12-15T16:29:33.488Z"
+}

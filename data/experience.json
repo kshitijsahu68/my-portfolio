@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-14T21:37:20.709Z",
+  "entries": [
+    {
+      "id": "exp-kinetik",
+      "role": "Staff / Senior Product Designer",
+      "organization": "Kinetik Treasury",
+      "dateRange": "2023 — Present",
+      "location": "San Francisco, CA",
+      "summary": "Leading end-to-end product design for multi-currency liquidity workflows and token-driven design systems across web and iOS squads.",
+      "sortOrder": 0
+    },
+    {
+      "id": "exp-veridian",
+      "role": "Senior UI/UX Designer",
+      "organization": "Veridian Health",
+      "dateRange": "2020 — 2023",
+      "location": "San Francisco, CA",
+      "summary": "Redesigned emergency clinician triage workspaces across 18 partner hospitals, cutting order-entry errors by 31% through progressive disclosure.",
+      "sortOrder": 1
+    },
+    {
+      "id": "exp-atelier",
+      "role": "Product & Interaction Designer",
+      "organization": "Atelier Spatial Tools",
+      "dateRange": "2018 — 2020",
+      "location": "New York, NY",
+      "summary": "Designed multiplayer canvas inspectors, contextual radial scrubbers, and spring-damped motion specifications with WebGL engineering teams.",
+      "sortOrder": 2
+    },
+    {
+      "id": "exp-northbound",
+      "role": "Product Designer",
+      "organization": "Northbound Studio",
+      "dateRange": "2017 — 2018",
+      "location": "Providence, RI",
+      "summary": "Crafted editorial web experiences, brand identity systems, and early-stage SaaS prototypes for climate and civic-tech founders.",
+      "sortOrder": 3
+    }
+  ]
+}
